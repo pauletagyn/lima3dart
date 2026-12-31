@@ -1,0 +1,11 @@
+(()=>{const start=()=>{
+const root=document.querySelector('main#geradores'),panel=document.querySelector('#gdPainel'),types=panel?.querySelector('.gd-tipos');if(!root||!types||types.querySelector('[data-lima-v2]'))return;
+const b=document.createElement('button');b.type='button';b.dataset.limaV2='';b.textContent='Prateleiras versão 2.0';b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg width="65" height="48" viewBox="0 0 80 60" aria-hidden="true"><path fill="#ac694a" d="M12 19h7v30h-7zm48 0h7v30h-7zM37 24h7v31h-7z"/><rect x="5" y="8" width="70" height="22" rx="9" fill="#ce8963"/><ellipse cx="40" cy="12" rx="35" ry="8" fill="#f4ba92"/><ellipse cx="40" cy="12" rx="31" ry="6" fill="#ad6246"/></svg>Prateleiras versão 2.0';
+const wrap=document.createElement('div');wrap.id='lima-v2-wrap';wrap.style.gridColumn='1 / -1';wrap.hidden=true;
+let frame;function close(){root.classList.remove('lima-v2');wrap.hidden=true;b.setAttribute('aria-pressed','false')}
+b.addEventListener('click',e=>{e.stopPropagation();root.classList.add('lima-v2');b.setAttribute('aria-pressed','true');wrap.hidden=false;
+if(!frame){frame=document.createElement('iframe');frame.title=b.textContent;frame.style='display:block;width:100%;height:820px;border:0';frame.src='./prateleiras-v2/editor.html';wrap.append(frame);frame.onload=()=>{let d=frame.contentDocument;if(!d)return;let resize=()=>{let h=d.getElementById('editor')?.offsetHeight||310;frame.style.height=(h+10)+'px'};new ResizeObserver(resize).observe(d.body);resize()}}});
+types.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button')!==b)close()},true);
+types.append(b);root.append(wrap);
+};let css=document.createElement('style');css.textContent='#geradores.lima-v2{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;overflow:visible}#geradores.lima-v2 #gdPainel{grid-column:1/-1;max-height:none;width:100%;max-width:none}#geradores.lima-v2>#gdPainel>:not(.gd-tipos),#geradores.lima-v2>:not(#gdPainel):not(#lima-v2-wrap){display:none!important}#geradores.lima-v2 .gd-tipos button:not([data-lima-v2]){box-shadow:none}#geradores.lima-v2 [data-lima-v2]{outline:2px solid #ff943b}';document.head.append(css);new MutationObserver(start).observe(document.body,{childList:true,subtree:true});start()})();

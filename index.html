@@ -48,6 +48,7 @@ $('f').onsubmit=async e=>{
     $('b').disabled=false;$('b').textContent='Entrar';$('s').select();return;
   }
   document.open();document.write(html);document.close();
+  const prateleiras=document.createElement('script');prateleiras.src='./prateleiras-v2/iniciar.js';document.head.append(prateleiras);
 };
 })();
 </script>
